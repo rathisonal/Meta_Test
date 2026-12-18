@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Pixel Test</title>
+</head>
+<body>
+    <h1>Meta Pixel Test Page</h1>
+    <p>Click the button below to trigger a test event.</p>
+
+    <!-- Standard event fbq('track') function,-->
+
+    <button onclick="fbq('track', 'Lead');">Standard Event</button>
+    <button onclick="fbq('trackCustom', 'ShareDiscount', {promotion: 'share_discount_10%'});">Custom Event</button>
+
+    
+<!-- 
+<button id="addToCartButton">Purchase</button>
+<script type="text/javascript">
+  $('#addToCartButton').click(function() {
+    fbq('track', 'Purchase', {currency: "USD", value: 30.00});
+  });
+</script>
+ -->
+    
+  <!-- Custom Conversion: Each time the Pixel loads, it automatically calls fbq('track', 'PageView') to track a PageView standard event. PageView standard events record the referrer URL of the page that triggered the function call. You can use these recorded URLs in the Events Manager to define visitor actions that should be tracked -->
+    <!-- Meta Pixel Code Goes Here -->
+
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1788678775546253');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1788678775546253&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</body>
+</html>
