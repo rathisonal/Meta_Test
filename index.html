@@ -13,6 +13,12 @@
 
     <button onclick="fbq('track', 'Lead');">Standard Event</button>
     <button onclick="fbq('trackCustom', 'ShareDiscount', {promotion: 'share_discount_10%'});">Custom Event</button>
+    <button onclick="fbq(
+    'track','Checkout',
+    { value: 24, currency: 'GBP' },
+    { eventID: 'test-1797594444' }
+  );">TestDeduplication</button>
+
 
     
 <!-- 
